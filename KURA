@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KURA by R. FRANCO LTD - Grow Your Wealth</title>
+    <style>
+        /* Global Styles & Reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f8fafc; /* Clean Light Background */
+            color: #1e293b; /* Dark Slate Text */
+            line-height: 1.6;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Utilities */
+        .text-center { text-align: center; }
+        .accent-color { color: #008746; } /* Professional Rich Green */
+        .btn {
+            display: inline-block;
+            background: linear-gradient(135deg, #00a354, #008746);
+            color: #ffffff;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 25px;
+            font-weight: bold;
+            text-decoration: none;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 163, 84, 0.3);
+        }
+
+        /* Navbar */
+        header {
+            background-color: rgba(255, 255, 255, 0.95);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid #e2e8f0;
+            backdrop-filter: blur(10px);
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+        }
+
+        .logo-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            background: linear-gradient(135deg, #1e293b, #008746);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            line-height: 1;
+        }
+
+        .sub-logo {
+            font-size: 11px;
+            color: #64748b;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-top: 4px;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            color: #475569;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #008746;
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 120px 0 80px 0;
+            background: radial-gradient(circle at top right, rgba(0, 163, 84, 0.08), transparent 50%);
+        }
+
+        .hero-content {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            line-height: 1.2;
+            color: #0f172a;
+        }
+
+        .hero p {
+            font-size: 18px;
+            color: #475569;
+            margin-bottom: 30px;
+        }
+
+        /* Features Section */
+        .features {
+            padding: 80px 0;
+            background-color: #ffffff;
+            border-top: 1px solid #e2e8f0;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .section-title {
+            font-size: 32px;
+            margin-bottom: 50px;
+            color: #0f172a;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .card {
+            background-color: #f8fafc;
+            padding: 40px 30px;
+            border-radius: 15px;
+            border: 1px solid #e2e8f0;
+            transition: border-color 0.3s, box-shadow 0.3s;
+        }
+
+        .card:hover {
+            border-color: #008746;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        .card h3 {
+            font-size: 22px;
+            margin-bottom: 15px;
+            color: #0f172a;
+        }
+
+        .card p {
+            color: #475569;
+        }
+
+        /* Founder Spotlight Section */
+        .founder-section {
+            padding: 80px 0;
+            background-color: #f8fafc;
+        }
+
+        .founder-block {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 50px;
+            background-color: #ffffff;
+            padding: 40px;
+            border-radius: 20px;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .founder-image-container {
+            flex-shrink: 0;
+            width: 220px;
+            height: 220px;
+            border-radius: 15px;
+            overflow: hidden;
+            border: 3px solid #008746;
+            box-shadow: 0 0 20px rgba(0, 135, 70, 0.1);
+        }
+
+        .founder-image-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+        }
+
+        .founder-text {
+            flex: 1;
+        }
+
+        .founder-text h3 {
+            font-size: 26px;
+            margin-bottom: 5px;
+            color: #0f172a;
+        }
+
+        .founder-text .title {
+            color: #008746;
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 14px;
+            letter-spacing: 1px;
+            margin-bottom: 15px;
+        }
+
+        .founder-text p {
+            color: #334155;
+            font-size: 16px;
+        }
+
+        /* Interactive Calculator & Deposit Section */
+        .interactive-section {
+            padding: 80px 0;
+            background: radial-gradient(circle at bottom left, rgba(0, 135, 70, 0.03), transparent 50%);
+            border-top: 1px solid #e2e8f0;
+        }
+
+        .panel-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 40px;
+            align-items: start;
+        }
+
+        .panel {
+            background-color: #ffffff;
+            border: 1px solid #e2e8f0;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+        }
+
+        .panel h3 {
+            font-size: 24px;
+            margin-bottom: 25px;
+            border-bottom: 2px solid #f1f5f9;
+            padding-bottom: 10px;
+            color: #0f172a;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #475569;
+            font-size: 14px;
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 12px;
+            background-color: #f8fafc;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            color: #0f172a;
+            font-size: 16px;
+            outline: none;
+        }
+
+        .form-group input:focus {
+            border-color: #008746;
+            background-color: #ffffff;
+        }
+
+        .calc-result {
+            background-color: #f8fafc;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 25px;
+            border-left: 4px solid #008746;
+        }
+
+        .calc-result p {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            font-size: 16px;
+            color: #334155;
+        }
+
+        .calc-result p:last-child {
+            margin-bottom: 0;
+            font-weight: bold;
+            font-size: 18px;
+            color: #0f172a;
+        }
+
+        /* Contact Details Section */
+        .contact-info-bar {
+            background-color: #ffffff;
+            border: 1px solid #e2e8f0;
+            padding: 30px;
+            border-radius: 15px;
+            margin-top: 40px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-around;
+            gap: 20px;
+            text-align: center;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+        }
+
+        .contact-item h4 {
+            color: #008746;
+            margin-bottom: 5px;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .contact-item p {
+            color: #0f172a;
+            font-size: 16px;
+            font-weight: 500;
+        }
+
+        .contact-item a {
+            color: #0f172a;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .contact-item a:hover {
+            color: #008746;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #0f172a;
+            padding: 50px 0;
+            color: #94a3b8;
+            font-size: 14px;
+        }
+
+        .footer-content {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .footer-content strong {
+            color: #ffffff;
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .navbar { flex-direction: column; gap: 15px; }
+            .hero h1 { font-size: 36px; }
+            .panel-container { grid-template-columns: 1fr; }
+            .founder-block { flex-direction: column; text-align: center; gap: 20px; }
+            .contact-info-bar { flex-direction: column; gap: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container navbar">
+            <div class="logo-group">
+                <div class="logo">KURA</div>
+                <div class="sub-logo">By R. FRANCO LTD</div>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#features">Why Us</a></li>
+                <li><a href="#founder">The Founder</a></li>
+                <li><a href="#grow">Grow Funds</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <section id="home" class="hero text-center">
+        <div class="container hero-content">
+            <h1>Accelerate Your Financial Growth with <span class="accent-color">KURA</span></h1>
+            <p>A smart, secure wealth-generation ecosystem engineered by <strong>R. FRANCO LTD</strong>. Proudly based in Rwanda and built to optimize short-term capital growth globally within a 7-day turnaround window.</p>
+            <a href="#grow" class="btn">Get Started Now</a>
+        </div>
+    </section>
+
+    <section id="features" class="features">
+        <div class="container">
+            <h2 class="section-title text-center">Why Choose Our Platform?</h2>
+            <div class="grid">
+                <div class="card">
+                    <h3>Fast Turnaround</h3>
+                    <p>No more waiting months to see results. Experience full growth maturation periods finalized in exactly 1 week (7 days).</p>
+                </div>
+                <div class="card">
+                    <h3>Low Entry Threshold</h3>
+                    <p>Start your growth journey without breaking the bank. Begin depositing with an accessible minimum limit of 2,000 Frw.</p>
+                </div>
+                <div class="card">
+                    <h3>Rwandan Roots, Global Reach</h3>
+                    <p>Operated transparently under local registration guidelines in Rwanda, offering stable capital performance to users worldwide.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="founder" class="founder-section">
+        <div class="container">
+            <h2 class="section-title text-center">Leadership Spotlight</h2>
+            <div class="founder-block">
+                <div class="founder-image-container">
+                    <img src="founder.jpg" alt="R. Franco Managing Director">
+                </div>
+                <div class="founder-text">
+                    <h3>Francois Rukara</h3>
+                    <div class="title">Managing Director & Founder</div>
+                    <p>Welcome to KURA. At R. FRANCO LTD, our mission is to build highly accessible, secure, and rapid financial tracking tools designed to simplify your wealth growth path. We bridge trust with modern technology right here in Rwanda to deliver predictable capital performance in under a week.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="grow" class="interactive-section">
+        <div class="container">
+            <h2 class="section-title text-center">Manage Your Funds</h2>
+            <div class="panel-container">
+                
+                <div class="panel">
+                    <h3>Profit Calculator</h3>
+                    <div class="form-group">
+                        <label for="calc-amount">Deposit Amount (Frw)</label>
+                        <input type="number" id="calc-amount" value="2000" min="2000" step="500" oninput="calculateYield()">
+                    </div>
+                    <div class="form-group">
+                        <label>Growth Duration</label>
+                        <input type="text" value="1 Week (7 Days)" disabled>
+                    </div>
+                    
+                    <div class="calc-result">
+                        <p>Principal Amount: <span id="res-principal">2,000 Frw</span></p>
+                        <p>Estimated Interest (10%): <span id="res-interest" class="accent-color">200 Frw</span></p>
+                        <hr style="border-color:#e2e8f0; margin:10px 0;">
+                        <p>Total Payout: <span id="res-total" class="accent-color">2,200 Frw</span></p>
+                    </div>
+                </div>
+
+                <div class="panel">
+                    <h3>Initiate Secure Deposit</h3>
+                    <form id="depositForm" onsubmit="handleDeposit(event)">
+                        <div class="form-group">
+                            <label for="client-name">Full Name</label>
+                            <input type="text" id="client-name" placeholder="Enter your full name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="deposit-amount">Amount to Deposit (Minimum 2,000 Frw)</label>
+                            <input type="number" id="deposit-amount" min="2000" placeholder="e.g. 5000" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="payment-method">Preferred Transfer Channel</label>
+                            <select id="payment-method">
+                                <option value="mtn_momo">MTN Mobile Money (0793309777)</option>
+                                <option value="airtel_money">Airtel Money (0793309777)</option>
+                                <option value="bank">Bank Wire Transfer</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn" style="width: 100%; margin-top: 10px;">Confirm & Submit Deposit</button>
+                    </form>
+                </div>
+
+            </div>
+
+            <div class="contact-info-bar">
+                <div class="contact-item">
+                    <h4>Corporate Identity</h4>
+                    <p>R. FRANCO LTD (Rwanda)</p>
+                </div>
+                <div class="contact-item">
+                    <h4>Direct Support Helpline</h4>
+                    <p><a href="tel:0793309777">0793309777</a></p>
+                </div>
+                <div class="contact-item">
+                    <h4>Official Email</h4>
+                    <p><a href="mailto:francoisrukara2@gmail.com">francoisrukara2@gmail.com</a></p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <footer class="text-center">
+        <div class="container footer-content">
+            <p>&copy; 2026 <strong>R. FRANCO LTD</strong>. All rights reserved.</p>
+            <p style="font-size: 13px; color: #94a3b8;">KURA is an official product of R. FRANCO LTD, operated in Rwanda for global commercial execution. For inquiries, reach out directly via 0793309777 or francoisrukara2@gmail.com.</p>
+        </div>
+    </footer>
+
+    <script>
+        function calculateYield() {
+            const amountInput = document.getElementById('calc-amount');
+            let amount = parseFloat(amountInput.value);
+            
+            if (isNaN(amount) || amount < 0) {
+                amount = 0;
+            }
+
+            const interestRate = 0.10; 
+            const interest = amount * interestRate;
+            const total = amount + interest;
+
+            document.getElementById('res-principal').innerText = amount.toLocaleString() + " Frw";
+            document.getElementById('res-interest').innerText = interest.toLocaleString() + " Frw";
+            document.getElementById('res-total').innerText = total.toLocaleString() + " Frw";
+        }
+
+        function handleDeposit(event) {
+            event.preventDefault();
+            const name = document.getElementById('client-name').value;
+            const amount = document.getElementById('deposit-amount').value;
+            alert(`Thank you, ${name}! Your deposit request of ${parseInt(amount).toLocaleString()} Frw has been securely logged with R. FRANCO LTD. For urgent processing details, verification can be coordinated through 0793309777.`);
+            document.getElementById('depositForm').reset();
+        }
+    </script>
+</body>
+</html>
